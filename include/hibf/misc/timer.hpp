@@ -93,6 +93,36 @@ public:
         max = std::max(max, ticks_to_add);
         ++count;
     }
+
+    /*!\brief Merges the time intervals of another timer into this timer.
+     * \details
+     * Unlike `operator+=()`, which adds the total time of `other` as a single time interval, this function adds all
+     * time intervals of `other`: The times and the counts are added, and the maximum is the larger of both maxima.
+     * This, for example, combines the timers of several independent runs.
+     *
+     * ### Example
+     *
+     * Timer `a` measured the intervals 1 s and 2 s, timer `b` measured the intervals 3 s and 4 s.
+     * After `a += b`, `a` has the intervals 1 s, 2 s, and 7 s: The maximum is 7 s and the average is 3.33 s.
+     * After `a.merge(b)`, `a` has the intervals 1 s, 2 s, 3 s, and 4 s: The maximum is 4 s and the average is 2.5 s.
+     */
+    template <typename timer_t>
+        requires (std::same_as<timer_t, serial_timer> || std::same_as<timer_t, concurrent_timer>)
+    void merge(timer_t const & other)
+    {
+        if constexpr (std::same_as<timer_t, concurrent_timer>)
+        {
+            ticks += other.ticks.load();
+            max = std::max(max, other.max.load());
+            count += other.count.load();
+        }
+        else
+        {
+            ticks += other.ticks;
+            max = std::max(max, other.max);
+            count += other.count;
+        }
+    }
     //!\}
 
     /*!\name Access
@@ -252,6 +282,18 @@ public:
         ticks += other.ticks;
         update_max(other.ticks);
         ++count;
+    }
+
+    /*!\copydoc seqan::hibf::serial_timer::merge
+     * This function is thread-safe.
+     */
+    template <typename timer_t>
+        requires (std::same_as<timer_t, serial_timer> || std::same_as<timer_t, concurrent_timer>)
+    void merge(timer_t const & other)
+    {
+        ticks += other.ticks;
+        update_max(other.max);
+        count += other.count;
     }
     //!\}
 
