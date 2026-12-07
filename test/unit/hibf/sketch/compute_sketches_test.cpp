@@ -2,21 +2,20 @@
 // SPDX-FileCopyrightText: 2016-2026, Knut Reinert & MPI für molekulare Genetik
 // SPDX-License-Identifier: BSD-3-Clause
 
-#include <gtest/gtest.h> // for Message, TestPartResult, CmpHelperEQ, CmpHelperEQFailure, Assert...
+#include <gtest/gtest.h> // for Message, AssertionResult, TestPartResult, CmpHelperEQ, CmpHelper...
 
-#include <algorithm>   // for sort
+#include <algorithm>   // for __sort, sort
 #include <array>       // for array
 #include <cstddef>     // for size_t
 #include <cstdint>     // for uint64_t
 #include <functional>  // for function
 #include <limits>      // for numeric_limits
-#include <stdexcept>   // for runtime_error
 #include <string>      // for basic_string
 #include <string_view> // for basic_string_view
 #include <utility>     // for pair
 #include <vector>      // for vector
 
-#include <hibf/config.hpp>                  // for config, insert_iterator
+#include <hibf/config.hpp>                  // for insert_iterator, config
 #include <hibf/sketch/compute_sketches.hpp> // for compute_sketches
 #include <hibf/sketch/hyperloglog.hpp>      // for hyperloglog
 #include <hibf/sketch/minhashes.hpp>        // for minhashes
