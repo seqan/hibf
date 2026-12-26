@@ -16,7 +16,7 @@ CPMDeclarePackage (cereal
                    SYSTEM TRUE
                    OPTIONS "JUST_INSTALL_CEREAL ON" "CMAKE_MESSAGE_LOG_LEVEL WARNING")
 # simde
-set (HIBF_SIMDE_VERSION 0.8.2 CACHE STRING "")
+set (HIBF_SIMDE_VERSION 0.8.4 CACHE STRING "")
 CPMDeclarePackage (simde
                    NAME simde
                    VERSION ${HIBF_SIMDE_VERSION}
